@@ -7,13 +7,9 @@
 <section class="hero-section">
     <div class="hero-content">
         <div class="breadcrumb">
-            <a href="/" class="back-button">
-                ← Back to Dashboard
-            </a>
-            <span class="breadcrumb-separator">></span>
-            <span>State Explorer</span>
-            <span class="breadcrumb-separator">></span>
-            <span class="current">West Bengal</span>
+            <div class="breadcrumb">
+                <img src="{{ url_for('static', filename='images/States/westbengal.png') }}" alt="Karnataka Map" class="breadcrumb-img">
+            </div>
         </div>
         <h1 class="state-title">
             Agriculture in West Bengal
@@ -43,12 +39,7 @@
     <div class="container">
         <!-- Production Trends -->
         <section class="visualization-section">
-            <h2 class="section-title">
-                Production Trends (2010–Present)
-            </h2>
-            <div class="chart-container">
-                <img src="{{ url_for('state_chart', state_name='westbengal') }}" alt="Agricultural Production Chart for West Bengal" class="production-chart">
-                <div class="chart-insights">
+            
                     <h3>Key Insights</h3>
                     <ul>
                         <li>Steady growth in rice production across all three seasons</li>

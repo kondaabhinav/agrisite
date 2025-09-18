@@ -219,16 +219,79 @@ const languageVoiceMap = {
       bengali: 'bn-IN', marathi: 'mr-IN', gujarati: 'gu-IN', punjabi: 'pa-IN',
       malayalam: 'ml-IN', kannada: 'kn-IN', odia: 'or-IN', assamese: 'as-IN', urdu: 'ur-IN'
     };
-
-    function generatePrompt() {
+function generatePrompt() {
       const lang = document.getElementById("language").value;
       const loc = document.getElementById("location").value;
       const stype = document.getElementById("soilType").value;
       const seas = document.getElementById("season").value;
       const temp = document.getElementById("temperature").value;
       const rain = document.getElementById("rainfall").value;
-      return `Suggest appropriate crops for ${stype} soil during ${seas} season in ${loc}, with ${temp}°C temperature and ${rain}mm rainfall. Respond in bullet points (20-50), only in ${lang}.`;
-    }
+
+      // --- New Inputs from your form ---
+      const borewell = document.getElementById("borewell").checked;
+      const well = document.getElementById("well").checked;
+      const river = document.getElementById("river").checked;
+      const flatLand = document.getElementById("flatLand").checked;
+      const slopedLand = document.getElementById("slopedLand").checked;
+      const fertileLand = document.getElementById("fertileLand").checked;
+
+      // Constructing strings for water sources and land characteristics
+      let waterSources = [];
+      if (borewell) waterSources.push("borewell");
+      if (well) waterSources.push("well");
+      if (river) waterSources.push("near river/lake");
+      const waterSourcesString = waterSources.length > 0 ? `Water sources available: ${waterSources.join(', ')}.` : "No specific major water sources mentioned beyond rainfall.";
+
+      let landCharacteristics = [];
+      if (flatLand) landCharacteristics.push("flat land");
+      if (slopedLand) landCharacteristics.push("sloped land");
+      if (fertileLand) landCharacteristics.push("fertile land");
+      const landCharacteristicsString = landCharacteristics.length > 0 ? `Land characteristics: ${landCharacteristics.join(', ')}.` : "General land characteristics.";
+
+      // --- Enhanced Prompt ---
+      // IMPORTANT: Adjust the level of detail and specific phrases here based on:
+      // 1. The capabilities of your Gemini model (e.g., is it fine-tuned for this?).
+      // 2. The amount of pesticide data you can realistically feed it (e.g., RAG system).
+      // 3. Your comfort with the AI potentially "hallucinating" sensitive data if not strictly guided.
+
+     return `You are an expert agricultural advisor for Indian farmers, focused on sustainable and safe practices.
+                Based on the following farmer's details:
+                - Location: ${loc}
+                - Soil Type: ${stype}
+                - Season: ${seas}
+                - Average Temperature: ${temp}°C
+                - Average Annual Rainfall: ${rain}mm
+                - ${waterSourcesString}
+                - ${landCharacteristicsString}
+
+                Please provide comprehensive farming recommendations in bullet points. The response must be ONLY in ${lang}.
+
+                Your recommendations should cover the following sections in a clear and organized manner:
+
+                1.  **Crop Suitability:**
+                    * Suggest 2-3 primary crops most suitable for these specific conditions (soil, climate, season, water availability, and land characteristics).
+                    * Briefly explain the key reasons why each crop is suitable.
+
+                2.  **Pest and Disease Management for each Crop:**
+                    * For each recommended crop, identify 1-2 common pests (e.g., insects) and 1-2 common diseases (e.g., fungal, bacterial) that are prevalent for that specific crop in the ${loc} region during the ${seas} season.
+                    * For each identified pest or disease, suggest **one primary, commonly used chemical pesticide/fungicide** and, if a suitable and widely available option exists, **one organic/biological alternative**.
+                    * **For chemical recommendations, provide a GENERAL suggested dosage or percentage range (e.g., "0.5-1% solution", "200-300 ml per acre").**
+                    * Briefly mention the **ideal application timing** for the suggested pest/disease control.
+                    * **MANDATORY SAFETY WARNING (Very Important):** Include a clear and strong statement emphasizing that **exact dosages, application methods, safety precautions (like wearing PPE), and re-entry intervals MUST BE CONFIRMED with local agricultural extension officers (e.g., Krishi Vigyan Kendras - KVKs), certified pest control experts, or the verified product labels BEFORE ANY USE.** Highlight the importance of following all safety guidelines.
+
+                3.  **Soil Health & Nutrient Management:**
+                    * Provide basic tips for maintaining and improving soil fertility relevant to the recommended crops and the specified soil type (${stype}).
+                    * Mention general primary nutrient requirements (e.g., NPK - Nitrogen, Phosphorus, Potassium) for the suggested crops.
+
+                4.  **Water Management:**
+                    * Advise on efficient irrigation practices based on the climate (${temp}°C, ${rain}mm) and available water sources (${waterSourcesString}). Suggest methods like drip irrigation if applicable.
+
+                5.  **General Best Practices & Disclaimers:**
+                    * Include 2-3 general tips for successful and sustainable farming in the specified conditions (e.g., importance of crop rotation, integrated pest management principles, regular field monitoring, market linkages for produce).
+                    * Reiterate a general disclaimer that this advice is AI-generated and should supplement, not replace, expert human consultation specific to individual farm conditions.
+                `;
+            }
+
 
     function speakText(text, langCode) {
       const utterance = new SpeechSynthesisUtterance(text);
@@ -329,7 +392,26 @@ const languageVoiceMap = {
     );
   });
 </script>
+<script>
+let climateData = {};
 
+fetch('/static/data/climate_lookup.json')
+  .then(response => response.json())
+  .then(data => {
+    climateData = data;
+  });
+
+document.getElementById('location').addEventListener('change', function () {
+  const state = this.value;
+  if (climateData[state]) {
+    document.getElementById('rainfall').value = climateData[state].rainfall;
+    document.getElementById('temperature').value = climateData[state].temperature;
+  } else {
+    document.getElementById('rainfall').value = '';
+    document.getElementById('temperature').value = '';
+  }
+});
+</script>
 </body>
 </html>
 <style>

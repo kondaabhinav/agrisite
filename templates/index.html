@@ -2,89 +2,219 @@
 <html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8">
-    <title>Major Agriculture crops in Bharat</title> 
+    <title>Major Agriculture crops in Bharat</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css">
-    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='HomePage.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='navbar.css') }}">
     <script src="https://cdn.jsdelivr.net/npm/fuse.js/dist/fuse.min.js"></script>
+    <style>
+      /* --- BEGIN REQUIRED CSS FOR LAYOUT & HOVER CONTENT (add these to your existing CSS files) --- */
+
+      .map-container {
+        display: flex;
+        justify-content: space-around;
+        align-items: flex-start; /* Aligns items to the top */
+        gap: 30px; /* Space between the info box and map */
+        padding: 20px;
+        max-width: 1200px; /* Limits overall content width */
+        margin: 0 auto; /* Centers the container */
+      }
+
+      .project-info {
+        flex: 1; /* Allows it to grow and shrink */
+        max-width: 400px; /* Limits its maximum width */
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        border: 1px solid #e9ecef;
+        transition: all 0.3s ease;
+        min-height: 400px; /* Ensures the panel doesn't collapse too much */
+        overflow: hidden; /* Important for hiding overflow during content switch */
+        position: relative; /* Needed for absolute positioning if using animations later */
+      }
+      
+
+      /* Styles to control visibility of the two content blocks within .project-info */
+
+
+      #dynamic-crop-info {
+
+ position: absolute; /* Positions them relative to .project-info */
+top: 0;
+left: 0;
+width: 100%;
+height: 100%; /* Make them fill the entire project-info box */
+box-sizing:border-box; /* Ensures padding is included in 100% width/height */
+padding:30px; /* Apply padding consistently to both */
+transition: opacity 0.3s ease, visibility 0.3s ease; /* Smooth fade and visibility transition */
+overflow-y: auto; /* Adds scrollbar if content overflows its height */
+ }
+
+      /* Styles for the dynamically injected crop card (from your previous request) */
+      .crop-detail-card {
+        background-color: #ffffff; /* Card background */
+        border-radius: 14px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); /* Lighter shadow for inner card */
+        padding: 1rem; /* Adjusted for tighter fit if needed */
+        margin: 0; /* Remove external margins inherited from dynamic-crop-info padding */
+      }
+
+      .crop-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+      }
+
+      .crop-title-section h3 {
+        font-size: 1.5rem;
+        color: #1b2e4b;
+        margin: 0;
+      }
+
+      .crop-badge {
+        font-size: 0.75rem;
+        background-color: #e0f7e9;
+        color: #007e3e;
+        padding: 0.3rem 0.7rem;
+        border-radius: 10px;
+        font-weight: 600;
+        display: inline-block;
+        margin-top: 0.3rem;
+      }
+
+      .crop-image {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 1rem 0;
+      }
+
+      .crop-image img {
+        width: 100%;
+        max-width: 250px;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+
+      .crop-details {
+        margin-top: 1rem;
+      }
+
+      .detail-grid {
+        display: grid;
+        grid-template-columns: 1fr; /* Stack details vertically */
+        gap: 0.8rem;
+      }
+
+      .detail-item {
+        font-size: 0.9rem;
+        background: #f8f9fa;
+        padding: 0.8rem;
+        border-left: 3px solid #007e3e;
+        border-radius: 6px;
+        line-height: 1.5;
+      }
+      .detail-item strong {
+        color: #2c3e50;
+        display: block;
+        margin-bottom: 0.2rem;
+      }
+
+      /* General SVG text styling */
+      svg text {
+        font-family: 'Arial', sans-serif;
+        font-weight: bold;
+        text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.7);
+        user-select: none;
+        pointer-events: none; /* Crucial: allows mouse events on the path underneath */
+      }
+      /* --- END REQUIRED CSS --- */
+    </style>
   </head>
   <body>
 
-    <!-- Navbar -->
     <nav class="navbar">
       <div class="navbar-container">
         <div class="logo">
-  <a href="{{ url_for('home') }}" class="logo-link">
-    <h1><i data-lucide="leaf"></i><span>AgriTech</span></h1>
-  </a>
-</div>
+          <a href="{{ url_for('home') }}" class="logo-link">
+            <h1><i data-lucide="leaf"></i><span>AgriTech</span></h1>
+          </a>
+        </div>
         <ul class="nav-links">
           <li><a href="{{ url_for('home') }}">Home</a></li>
-      <li><a href="{{ url_for('index') }}">State Explorer</a></li>
-      <li><a href="{{ url_for('visualization') }}">Data Visualization</a></li>
-      <li><a href="{{ url_for('data_entry') }}">Data Entry</a></li>
-      <li><a href="{{ url_for('airecomm') }}">AI Prediction</a></li>
-       <li><a href="{{ url_for('schemes') }}">Schemes</a></li>
-        <li><a href="#about">About</a></li>
+          <li><a href="{{ url_for('index') }}">State Explorer</a></li>
+          <li><a href="{{ url_for('visualization') }}">Data Visualization</a></li>
+          <li><a href="{{ url_for('data_entry') }}">Data Entry</a></li>
+          <li><a href="{{ url_for('airecomm') }}">AI Prediction</a></li>
+          <li><a href="{{ url_for('schemes') }}">Schemes</a></li>
+          <li><a href="#about">About</a></li>
         </ul>
       </div>
     </nav>
 
-   <div class="search-container" style="padding-top: 100px;">
-  <input type="text" id="state-search" list="state-list" placeholder="Search for a state..." />
-  <datalist id="state-list">
-    <!-- Filled dynamically or hardcoded -->
-    <option value="Andhra Pradesh">
-    <option value="Arunachal Pradesh">
-    <option value="Assam">
-    <option value="Bihar">
-    <option value="Chhattisgarh">
-    <option value="Goa">
-    <option value="Gujarat">
-    <option value="Haryana">
-    <option value="Himachal Pradesh">
-    <option value="Jharkhand">
-    <option value="Karnataka">
-    <option value="Kerala">
-    <option value="Madhya Pradesh">
-    <option value="Maharashtra">
-    <option value="Manipur">
-    <option value="Meghalaya">
-    <option value="Mizoram">
-    <option value="Nagaland">
-    <option value="Odisha">
-    <option value="Punjab">
-    <option value="Rajasthan">
-    <option value="Sikkim">
-    <option value="Tamil Nadu">
-    <option value="Telangana">
-    <option value="Tripura">
-    <option value="Uttar Pradesh">
-    <option value="Uttarakhand">
-    <option value="West Bengal">
-  </datalist>
-</div>
-    
+    <div class="search-container" style="padding-top: 100px;">
+      <input type="text" id="state-search" list="state-list" placeholder="Search for a state..." />
+      <datalist id="state-list">
+        <option value="Andhra Pradesh">
+        <option value="Arunachal Pradesh">
+        <option value="Assam">
+        <option value="Bihar">
+        <option value="Chhattisgarh">
+        <option value="Goa">
+        <option value="Gujarat">
+        <option value="Haryana">
+        <option value="Himachal Pradesh">
+        <option value="Jharkhand">
+        <option value="Karnataka">
+        <option value="Kerala">
+        <option value="Madhya Pradesh">
+        <option value="Maharashtra">
+        <option value="Manipur">
+        <option value="Meghalaya">
+        <option value="Mizoram">
+        <option value="Nagaland">
+        <option value="Odisha">
+        <option value="Punjab">
+        <option value="Rajasthan">
+        <option value="Sikkim">
+        <option value="Tamil Nadu">
+        <option value="Telangana">
+        <option value="Tripura">
+        <option value="Uttar Pradesh">
+        <option value="Uttarakhand">
+        <option value="West Bengal">
+        <option value="Delhi">
+        <option value="Jammu and Kashmir">
+        <option value="Ladakh">
+      </datalist>
+    </div>
+
     <div class="map-container">
-      <!-- Project Information Box -->
       <div class="project-info">
-        <h2 class="animated-heading">Explore Agricultural Insights</h2>
-        <p>Welcome to the AgriTech interactive map of India's agricultural landscape. This tool provides detailed information about:</p>
-        <ul>
-          <li>Major crops grown in each state</li>
-          <li>Agricultural production statistics</li>
-          <li>Seasonal growing patterns</li>
-          <li>Climate suitability for different crops</li>
-        </ul>
-        <p class="instruction"><i class="fas fa-hand-pointer"></i> Click on any state to explore its agricultural profile</p>
-        
+        <div id="original-project-info">
+          <h2 class="animated-heading">Explore Agricultural Insights</h2>
+          <p>Welcome to the AgriTech interactive map of India's agricultural landscape. This tool provides detailed information about:</p>
+          <ul>
+            <li>Major crops grown in each state</li>
+            <li>Agricultural production statistics</li>
+            <li>Seasonal growing patterns</li>
+            <li>Climate suitability for different crops</li>
+          </ul>
+          <p class="instruction"><i class="fas fa-hand-pointer"></i> Click on any state to explore its agricultural profile</p>
+        </div>
+
+        <div id="dynamic-crop-info" style="display: none;">
+          </div>
       </div>
-      
+
       <div class="imap">
-        <?xml version="1.0" encoding="UTF-8" standalone="no"?>
         <svg
           xmlns:mapsvg="http://mapsvg.com"
           xmlns:dc="http://purl.org/dc/elements/1.1/"
@@ -93,8 +223,7 @@
           xmlns:svg="http://www.w3.org/2000/svg"
           xmlns="http://www.w3.org/2000/svg"
           version="1.1"
-          id="svg2"
-          height="695.70178"
+          id="india-map" height="695.70178"
           width="611.85999"
           mapsvg:geoViewBox="68.184010 37.084109 97.418146 6.753659"
         >
@@ -157,7 +286,7 @@
             d="m 30.172,354.32358 0.616,0.71129 -0.43,0.49065 -1.012,-0.69215 0.826,-0.50979 z m -10.275,-0.41106 0.209,0.32744 -1.297,0.95813 0.18,-0.91985 0.908,-0.36572 z m 18.259,-2.62352 0.378,0.57427 -1.448,0.4161 0.151,-0.64379 0.919,-0.34658 z m -30.371,-16.4091 1.128,0.39292 0.058,0.57125 -0.89,0.24079 0.035,0.36069 -0.75,-0.59644 0.622,-0.2287 -0.203,-0.74051 z m 0.645,-1.3843 0.605,0.46344 -0.012,0.60349 -0.832,-0.5652 -0.204,-0.4564 0.443,-0.0453 z m -2.432,-2.42404 0.461,0.55916 -0.233,1.21302 -0.535,-0.34355 0.076,-0.81305 -0.843,0.76267 -0.186,-0.27303 1.26,-1.10522 z m 0.194,-2.66282 -0.018,0.81406 -1.064,1.22612 0.105,-1.13141 0.977,-0.90877 z m -0.542,-0.64177 0.215,0.54606 -0.546,0.33046 -0.122,-0.68006 0.453,-0.19646 z m -2.046,-4.12873 0.826,0.46446 0.593,-0.22971 -0.75,3.21895 -1.582,1.62812 -0.849,-0.19646 0.384,-0.19042 -0.407,-0.39494 -0.651,0.2549 0.169,0.35665 -0.60400002,0.0192 0.099,-0.38789 L 0.244,328.4158 0,327.77906 l 0.384,-0.53297 1.36,-0.0453 1.256,-1.69864 0.604,-1.86387 z m -0.816,0.14307 0.101,1.47901 -0.926,0.66595 -0.006,-1.94951 0.831,-0.19545 z m 3.706,-0.73547 0.425,1.75002 -1.663,0.3496 0.401,-0.79491 -0.181,-0.74454 1.018,-0.56017 z m -2.33,-0.72641 0.573,0.0151 0.292,1.1818 -1.24,-0.0836 -0.146,-0.52491 0.521,-0.58838 z m 1.187,-1.66438 0.003,1.48605 -1.355,-0.14105 -0.57,0.70122 0.06,-1.13645 1.862,-0.90977 z m 1.897,-0.0554 0.468,0.47655 0.559,0.13803 -1.35,1.24526 -0.547,-0.22366 0.057,-0.49871 0.92,-0.68006 -0.107,-0.45741 z m -1.056,-1.2634 0.762,1.56767 -1.57,1.74095 0.531,-1.89913 -0.271,-0.37781 -0.58,0.22467 0.413,-0.98735 0.715,-0.269 z m -1.088,-0.0635 -0.419,1.38934 -1.367,0.77174 -0.15,1.87898 -0.349,0.28009 -0.36,-0.40099 -0.797,0.72641 0.023,2.31623 -0.593,0.24886 -0.959,-1.14654 0.873,-1.00447 -0.448,-1.36919 0.454,-0.0312 0.889,-1.80946 1.204,-0.0635 0.529,-1.37624 0.756,0.28009 0.714,-0.69014 z m 56.039,-15.77438 3.99,1.68554 1.115,-1.05182 0.671,0.72741 2.203,-1.20396 2.686,0.0736 0.941,0.86342 2.877,-0.8604 0.268,1.12336 0.976,0.40703 0.379,-1.63819 0.913,0.18034 0.504,0.93697 2.267,-1.82457 0.686,0.2025 -0.007,1.02261 1.685,0.88257 0.947,0.0443 0.405,-0.46849 1.781,0.55413 0.811,-0.21359 -0.582,0.72136 -0.979,-0.30325 -0.592,0.4574 0.924,0.96216 1.315,-0.32441 0,0 0.594,1.19791 1.176,-0.0866 0,0 -0.122,1.0085 0.586,1.23015 0.901,-0.0635 -0.15,-0.93093 0.922,-1.3037 0.919,0.7919 2.276,0.35262 -0.079,0.87451 0.818,1.33594 2.838,-0.10478 1.168,0.90876 1.414,-0.86645 -0.588998,-0.45438 0.774998,-2.00189 0.261,-0.27203 0.801,0.39595 0.907,-0.68006 0.292,1.57673 -0.489,0.73447 1.78,1.0085 0.858,-0.56924 0.429,0.24684 -0.427,0.70122 -0.379,-0.21561 -0.258,0.96821 -0.747,-0.1471 -1.304,2.82704 0.659,1.06593 2.295,0.92791 -0.521,1.07399 0.982,0.93596 0.946,-0.38284 0.868,-1.06392 0.056,-0.95108 0.802,-0.30023 -0.081,0.92286 0.924,0.84832 -0.182,1.39034 0.411,1.36415 -1.31,1.58681 0.012,1.7067 0.277,0.47655 0.933,-0.29016 1.231,1.61199 0.612,0.12896 0.104,1.98175 1.335,-0.88257 1.748,0.74253 -0.495,1.71274 0.446,1.00448 -0.537,1.1828 0.428,0.27303 1.067,-0.3496 0.459,0.98634 0.808,-1.04981 0.384,0.54807 1.027,-0.27706 1.301,2.50363 0.934,-0.0987 0.176,-0.73346 0.497,-0.0826 0.414,0.90271 0.876,0.1209 0.248,0.82816 1.197,0.007 0.672,0.60147 -0.141,2.06739 1.172,0.60752 0.513,-0.90776 0.806,0.0867 0.882,1.5858 -0.118,0.54002 0.842,0.73648 0,0 1.005,1.88301 -0.61,0.3496 0.427,0.72036 0.803,0.76771 1.069,-0.56117 0.574,1.48908 -1.587,2.90965 -0.396,1.98174 -2.487,-0.0282 -2.346,2.89253 -1.812,-0.75965 -0.672,0.96518 0.173,0.39897 0.886,-0.40099 -0.15,0.97324 0.528,-0.0504 0.412,1.06694 0.445,-0.81406 0.353,0.55715 0.536,-0.27203 0.087,-0.76569 0.289,0.92387 1.034,0.0917 0.841,0.87552 -0.758,-0.12594 -0.648,0.94201 -0.424,-0.20654 -0.329,1.03571 -1.189,-0.23475 -0.467,-0.89163 -0.837,0.25893 -0.269,1.68856 0.679,0.95309 -0.331,0.49267 0.984,0.20351 0.157,2.60841 0.511,-0.17631 0.545,0.42819 -1.738,1.60897 1.175,0.65689 -0.164,0.73245 0,0 -7.023,2.95398 0.721,0.73749 -0.288,0.62767 1.364,1.41251 -0.225,1.24526 -2.052,0.45136 0.772,0.60349 0.76,2.3112 4.375,-1.43669 2.44,-0.002 0.459,0.63875 0.624,-0.42416 0.67,0.32643 0.745,-0.66696 0.479,0.54203 -0.019,1.02362 -1.634,0.74051 -0.432,-0.37681 -0.135,0.46345 -1.961,-0.10175 -0.417,0.3496 -0.875,-0.76368 -0.39,1.40646 -1.671,0.61659 -0.332,-0.23173 -0.091,2.36057 -1.183,0.78988 -1.253,-0.11284 -0.201,2.14899 -1.694,0.1078 -0.104,0.64883 -1.159,-0.31232 -0.94,0.43826 -0.486,-0.97627 -0.521,0.18437 1.5,1.33796 1.939,-0.12795 -0.218,1.31579 0.684,1.01253 0.688,-0.27303 0.182,0.59644 1.885,0.28915 -0.239,0.96619 1.048,2.2447 0.093,2.19433 -0.6,0.42114 -0.739,-0.13702 -0.46,0.79088 -0.857,0.0111 0.475,0.59946 -0.148,1.15057 -1.886,1.08406 -0.988,-0.24683 -0.634,0.35867 -0.71,-0.37882 -0.617,-1.27852 -1.442,-0.84126 -0.836,0.45741 -0.331,-1.42863 -0.605,0.15112 -0.288,1.0216 -0.779,0.49871 0.788,1.06392 0.847,0.25792 0.021,0.90272 0.396,0.0685 -1.486,2.81696 -0.804,0.54102 0.672,0.85235 0.136,3.26026 -1.164,0.30325 -0.141,-0.46244 -0.309,0.33248 -0.873,-0.19445 -0.462,1.28758 -1.523,0.61457 0,0 -0.426,-0.39997 0.677,-0.89768 -0.385,-0.38587 -1.343,-0.2146 0.091,0.76267 -0.526,0.36069 -0.659,-0.38487 -0.231,0.38688 -0.117,-1.63617 0.704,-0.0514 1,-1.30471 0.433,0.0897 -0.366,-0.6861 -1.016,0.27303 -0.115,-1.24627 -0.345,0.75763 -0.846,0.0866 -0.132,0.71129 -0.509,-0.58636 0.014,0.5914 -0.629,-0.0262 -0.133,0.4564 -0.797,-0.48561 -0.448,0.32945 0.959,1.48303 0,0 -2.008,-0.30124 -0.835,0.89466 0.015,0.91884 -0.697,-0.0856 -0.004,0.52491 -1.344,-0.25792 0,0 0.378,-3.47587 1.378,-1.76513 1.325,-2.89454 0.268,-1.94044 -2.21,-6.93762 0.035,-1.09112 -0.454,0.21862 -1.023,-2.55199 0.988,-0.39897 -1.366,-0.1622 0.326,-1.55457 -1.123,-0.27404 -0.168,1.51628 -0.663,0.27505 -0.186,-3.30358 -0.64,-1.54248 0.786,-2.03313 1.494,-1.87092 -1.082,0.69416 0.604,-1.95252 0.646,-0.26296 -0.454,-0.24382 -1.204,1.13948 -0.593,-1.35307 0.646,-1.45281 1.523,-0.78282 1.809,0.14407 1,-0.51281 -1.158,0.10578 -0.913,-0.59543 -4.158,0.56924 -0.634,-0.8332 0.692,-0.77678 0.616,-1.99485 -1.087,-0.7526 -0.325,-2.20944 0.948,-4.42492 0.715,-1.13243 1.373,-0.37076 2.233,0.99339 1.145,-1.64826 1.448,0.50274 0.512,-0.23878 0.256,-0.98735 -0.384,0.7123 -0.616,0.0867 -0.483,-0.8997 -1.919,1.16366 -1.343,-0.17026 -1.122,-1.04377 -1.948,0.93798 -0.082,-0.69215 -1.076,1.72987 0.14,-0.9007 -0.459,-0.0373 -0.745,-1.42057 -0.879,-0.41005 0.403,-0.8876 -0.692,-0.61055 -0.384,0.31535 0.698,0.48259 -0.443,0.85335 0.85,0.33953 0.058,1.59184 -0.354,0.62969 -0.908,-1.62308 0.122,1.49714 0.611,0.83723 -0.32,0.41408 -0.426,-0.75562 -0.254,1.32284 -0.413,-0.11989 -0.948,4.48034 -0.773,-2.65879 0.936,-0.5521 0.238,0.24482 0.035,-1.03067 -1.355,1.20698 -0.041,0.85436 -0.273,1.57068 0.68,1.09918 0.261,3.59475 0.867,2.5258 -1.732,4.27682 -2.035,2.42102 -0.355,1.08809 -0.686,-0.4443 0.442,0.60047 -0.32,0.68106 0.664,1.10624 -2,0.94906 -0.221,0.48763 0.064,-1.19893 -0.71,1.46088 -3.285,1.09817 -0.482,0.33751 0.209,0.43121 -1.919,0.39292 -3.129,1.58479 -1.063,0.0373 0.023,0.58032 -1.582,1.17776 -1.308,-0.0947 0.14,0.38083 -3.675,1.23419 -1.117,0.52994 -0.128,0.46647 -1.221,0 -0.285,0.46748 -2.442,-0.0937 -1.517,0.70021 0,0 -0.714,-0.98634 0,0 0,0 0,0 -0.2,-0.23273 0.47,-0.0121 0.002,-0.68207 0.554,0.008 0.049,-0.67603 -1.659,-0.59241 1.744,-0.77477 -0.278,-1.33493 -0.858,-0.56823 -1.569,0.2156 -0.615,-0.65386 -1.311,3.27739 -0.11,1.80845 0,0 -1.239,-0.14407 -3.675,-1.85782 -7.105,-5.65609 -8.095,-9.55309 1.07,-1.11429 -0.552,-1.62308 -0.273,0.40703 -1.023,-0.14407 0.872,0.82615 -0.459,0.20654 0.599,0.48863 -0.396,0.72741 -9.902,-9.1118 -5.751,-6.67567 -0.448,-1.68756 1.018,-2.31825 1.732,-1.49311 0.373,0.18941 -0.866,0.8876 0.523,0.8322 2.623,-0.6307 0.215,0.49771 -0.971,2.016 1.564,1.24627 1.826,-0.75562 0.291,-0.87451 1.791,0.32038 1.378,-0.45941 0.809,-1.16568 -0.535,-1.09515 1.094,0.6982 0.238,1.11429 1.942,-0.0756 0.198,-0.78686 0.732,-0.0443 -0.023,-1.07097 -0.546,-0.17631 1.18,-0.5239 0.343,0.97728 0.314,-0.24583 0.796,0.94503 0.808,-1.22814 0.71,0.17027 1.275,-1.40748 0.55,0.29822 -0.098,-0.77678 1.807,-0.75562 0.547,0.36572 2.047,-0.10679 1.675,-2.52378 0.209,-1.61099 1.052,-0.54909 1.059,-2.57214 1.454,-1.40445 1.472,-3.25321 -1.175,0.29117 -0.75,0.72238 -0.308,1.87797 -0.82,0.40501 -2.303,-1.12033 -0.366,0.51987 -1.221,0.3224 -0.808,-0.41106 0.186,0.82211 -6.984,1.68252 -0.959,0.70122 -0.977,1.80644 -1.314,-0.57427 -0.884,0.15113 -0.971,-0.75865 -1.722,0.4302 -2.453,-1.25736 -3.303,-0.22164 -8.013,-5.21279 -1.157,-0.29722 -3.512,-3.04667 -0.146,-0.4312 1.826,-0.84429 -0.651,0.0766 -0.082,-1.83364 -0.646,-0.7798 -0.983,-0.12695 0.029,-0.74857 -0.517,-0.0443 -0.698,-1.02865 -0.285,-3.79927 0.244,-0.56017 0.419,0.0574 0.087,-0.82614 2.262,-1.54651 0.703,-1.15761 1.483,-0.80902 -0.424,-0.31837 -2.343,0.44531 -1.646,1.85279 -0.233,-1.54651 0.657,-0.24885 0.547,-1.03168 1.8959997,-0.85436 -0.8879997,0.0887 -0.52,-0.63674 -0.157,0.44633 -0.623,-0.0383 -0.45,-0.53599 0.197,-0.3627 4.238,0.0262 0.49,-7.63179 1.125,-0.32845 0.447,2.30113 0.833,0.28814 1.25,-1.85883 1.116,1.16769 1.934,-0.99339 2.236,0.77879 2.313,-0.9541 3.996,0.49871 2.083,-0.5249 2.594,2.36359 5.779,0.19948 1.228,-0.60752 1.25,-2.25176 9.542,-2.9842 0.774,0.45539 -0.832,1.2906 0.321,0.79089 -0.275,1.32989 1.696,0.62666 3.15,0.0554 1.85,-0.79089 -0.188,-0.77476 1.562,-1.27751 0.81,-0.32945 1.021,0.30527 1.771,-1.25433 -0.269,-0.67402 -2.325,-0.25187 0.156,-1.86287 -0.357,-0.42717 0.465,-2.05731 1.813,-1.15661 z"
           /></a>
          <a xlink:title="Himachal Pradesh" xlink:href="state/himachal"><path
-            id="a IN-HP"
+            id="IN-HP"
             title="Himachal Pradesh"
             d="m 160.899,114.5252 1.069,-1.68252 -0.566,-1.18079 0.333,-1.64826 -0.81,-1.41251 -1.656,-1.4115 0.278,-1.49009 1.238,-0.0101 1.647,1.12638 2.856,-2.09156 0.24,-0.90171 3.007,-0.69517 0.789,-1.78831 2.442,-2.073428 1.62,0.170267 1.642,-0.743533 0.72,0.0665 0.944,1.113284 2.154,-0.424156 0.533,-1.758082 0.48,-0.156162 0.513,0.477553 0.535,-0.243814 -0.521,2.275941 0.858,1.08709 0.686,-0.0484 0.844,2.01802 1.694,1.10421 0.772,-0.25288 0.829,0.6579 1.287,-0.17732 0.205,1.66237 0.579,-0.42819 1.139,0.88861 0.222,0.76066 0.407,-0.28008 0.981,0.55815 0.475,0.85335 0.599,-0.135 0.649,-1.50621 1.418,0.59543 0.614,-0.61961 0.733,-0.0212 1.347,-1.41049 1.453,-0.39091 0.249,-0.66596 0.989,0.35565 1.627,1.66035 -0.602,1.01455 1.804,0.90977 0.697,1.32385 0.716,0.23374 -0.248,1.81954 1.66,2.65676 1.114,-0.135 -0.039,-1.0881 0.658,0.28311 0.587,-0.94403 0.588,0.49267 0.65,-0.91379 1.265,0.24482 1.733,-1.0881 -0.169,-0.62364 1.752,-0.59946 -0.172,2.24168 0.537,1.21504 -1.929,1.13948 0.053,1.20195 -0.433,0.53095 0.668,0.79693 1.508,-1.33796 0.593,0.44632 0,0 0.717,0.34457 -0.145,1.03268 1.689,0.94201 -1.145,1.64726 0.043,1.6936 -0.564,0.93294 2.098,-0.0877 1.12,0.77678 -0.39,1.48908 0.483,0.90675 1.057,0.36975 1.749,2.46333 0.829,0.19445 -1.668,5.10398 0.698,0.72741 -0.279,0.55815 0.482,1.21605 0.948,0.0534 1.077,1.83868 -2.605,2.38575 0.208,0.82414 0.676,-0.14105 0.975,0.93193 -0.398,1.26743 1.063,0.49065 0.037,1.25534 1.631,1.74398 0,0 0.183,0.83522 1.235,1.15459 0.459,1.53945 -2.621,0.19647 -1.102,-0.97728 -0.496,-1.41956 -3.085,0.2549 -0.277,-0.66797 -0.818,-0.35565 -1.22,0.72842 -1.402,0.0725 -0.544,-0.99339 -0.516,-0.38386 -0.459,0.29621 -0.863,-1.05789 -1.213,0.0655 -0.104,0.54405 -0.51,-0.12997 -0.763,0.89164 -1.775,0.0846 -1.257,1.00044 -1.21,0.13501 -0.329,0.74454 -1.245,-0.58435 -1.408,0.59039 -0.935,1.79939 -0.884,0.4705 0.517,1.32184 -0.605,0.93798 0.434,0.39695 -1.115,-0.57326 -0.613,0.42717 0.231,0.91179 1.047,-0.0373 -0.131,1.59588 -0.939,-0.55312 -0.002,1.25534 -1.175,1.49412 1.105,1.41654 -0.161,0.60551 0.956,0.53901 0.062,1.08306 -1.099,0.51181 0.677,0.86241 0.867,-0.0191 0.154,0.74555 -0.239,0.53095 -2.515,1.45281 -2.051,0.52188 -0.378,0.62767 0,0 0.248,0.48662 0,0 -0.67,-0.3103 -0.692,-1.25535 -0.481,0.88156 -1.474,0.10176 0.773,-0.77779 -0.059,-0.60449 -1.045,1.13041 -1.142,-1.04981 -0.74,0.20149 -1.234,-0.74957 -1.029,0.0997 -0.361,-1.11026 -1.137,-0.37983 -0.409,-0.62868 0.962,-0.78685 -0.119,-2.21851 -1.569,-1.32385 -0.903,-0.26094 -0.431,0.3234 -0.513,-0.85133 0.196,-0.90977 -0.394,0.37882 -0.531,-0.30326 -1.081,-2.10264 -1.04,0.64882 -0.768,-0.61961 -0.117,-0.84025 -0.844,0.58636 0,0 -1.199,-1.39538 -2.146,-0.99843 -0.232,-1.20799 0.56,-1.38934 -0.763,-0.42818 0.023,-1.35206 0.943,-0.73951 -0.198,-0.34658 -0.95,0.26397 0.44,-0.84831 -0.651,-0.71734 -0.744,0.60853 0.046,-0.70223 -0.399,0.53095 -0.08,-0.50979 -0.538,0.23777 -0.457,-0.90373 -0.746,0.672 0.359,-0.56923 -1.445,-2.09257 -0.337,-1.23419 -0.083,0.63271 -0.907,0.32542 0.436,1.21405 -0.852,0.26497 0.002,0.5652 -2.58,0.30627 -0.137,-0.85233 -0.654,-0.49972 0.387,-1.28456 -3.156,-5.72561 -1.694,-4.21033 1.039,0.0655 -1.611,-3.34389 -2.308,-1.1022 -1.977,-1.66237 -0.847,-0.38787 -1.064,0.27605 -0.414,-0.38789 1.739,-2.05731 -0.871,-0.50777 0.049,-1.22814 2.383,-0.97022 2.25,-2.62151 1.849,-0.93193 -1.7,-2.26586 z"
           /></a>
@@ -359,46 +488,416 @@
   });
 </script>
 <script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const svg = document.getElementById("india-map");
-    if (!svg) {
-      console.error("SVG with id 'india-map' not found.");
-      return;
-    }
+      document.addEventListener('DOMContentLoaded', () => {
+        const indiaMap = document.getElementById('india-map');
+        const originalProjectInfo = document.getElementById('original-project-info');
+        const dynamicCropInfo = document.getElementById('dynamic-crop-info');
 
-    const stateNames = {
-      "IN-AP": "Andhra Pradesh",
-      "IN-TN": "Tamil Nadu",
-      "IN-KA": "Karnataka",
-      "IN-MH": "Maharashtra",
-      "IN-UP": "Uttar Pradesh",
-      "IN-WB": "West Bengal",
-      // Add more state IDs
-    };
+        // Placeholder data for highest growing crop in each state
+        // IMPORTANT: Ensure the keys (e.g., 'IN-AP', 'IN-TG') match the 'id' attributes of your SVG state paths.
+        const stateCropData = {
+          "IN-AP": {
+            name: "Andhra Pradesh",
+            crop: "Paddy (Rice)",
+            description: "Andhra Pradesh is often referred to as the 'Rice Bowl of India' due to its significant paddy cultivation, especially in the fertile Krishna and Godavari river deltas.",
+            production: "Approx. 15 million tons (paddy) annually",
+            area: "About 3 million hectares under cultivation",
+            season: "Kharif (June-Oct) & Rabi (Nov-Apr)",
+            image: "static/images/rice.jpg"
 
-    Object.keys(stateNames).forEach(stateId => {
-      const path = document.getElementById(stateId);
-      if (path) {
-        const bbox = path.getBBox();
-        const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
-        text.setAttribute("x", bbox.x + bbox.width / 2);
-        text.setAttribute("y", bbox.y + bbox.height / 2);
-        text.setAttribute("font-size", "9");
-        text.setAttribute("text-anchor", "middle");
-        text.setAttribute("fill", "#333");
-        text.textContent = stateNames[stateId];
-        svg.appendChild(text);
-      } else {
-        console.warn(`State path ${stateId} not found`);
-      }
-    });
-  });
-</script>
-<style>
-  svg text {
-    font-family: 'Arial', sans-serif;
-    font-weight: bold;
-    text-shadow: 1px 1px 2px #151515;
-    user-select: none;
-  }
-</style>
+          },
+          "IN-AR": {
+            name: "Arunachal Pradesh",
+            crop: "Maize",
+            description: "Maize is a staple crop in Arunachal Pradesh, cultivated extensively using traditional farming methods. It forms a crucial part of the local diet and economy.",
+            production: "Approx. 0.2 million tons annually",
+            area: "About 0.1 million hectares under cultivation",
+            season: "Kharif (May-Sep)",
+            image: "static/images/maize.jpg"          },
+          "IN-AS": {
+            name: "Assam",
+            crop: "Tea",
+            description: "Assam is world-renowned for its tea production, producing a significant portion of India's total tea output. The Brahmaputra valley provides ideal conditions for tea gardens.",
+            production: "Approx. 0.7 million tons annually",
+            area: "About 0.3 million hectares under tea cultivation",
+            season: "Perennial (harvested throughout the year)",
+           image: "static/images/tea.jpg"        
+           },
+          "IN-BR": {
+            name: "Bihar",
+            crop: "Rice",
+            description: "Rice is the primary food crop in Bihar, with cultivation heavily dependent on monsoon rains and irrigation from various river systems.",
+            production: "Approx. 8 million tons (paddy) annually",
+            area: "About 3.5 million hectares under cultivation",
+            season: "Kharif (June-Oct)",
+            image: "static/images/rice.jpg"          },
+          "IN-CT": {
+            name: "Chhattisgarh",
+            crop: "Rice",
+            description: "Chhattisgarh is often called the 'Rice Bowl of India' for its high production of rice. The state's economy is largely agrarian and centered around rice cultivation.",
+            production: "Approx. 7 million tons (paddy) annually",
+            area: "About 3 million hectares under cultivation",
+            season: "Kharif (June-Oct)",
+            image: "static/images/rice.jpg"        
+            },
+          "IN-GA": {
+            name: "Goa",
+            crop: "Rice",
+            description: "Rice is the main food crop in Goa, though cultivation has seen some decline. Efforts are being made to revive local paddy farming.",
+            production: "Approx. 0.05 million tons (paddy) annually",
+            area: "About 0.02 million hectares under cultivation",
+            season: "Kharif (June-Oct)",
+            image: "static/images/rice.jpg"        
+            },
+          "IN-GJ": {
+            name: "Gujarat",
+            crop: "Groundnut",
+            description: "Gujarat is the largest producer of groundnut (peanut) in India. Its arid and semi-arid climate is well-suited for this oilseed crop.",
+            production: "Approx. 3 million tons annually",
+            area: "About 1.5 million hectares under cultivation",
+            season: "Kharif (June-Oct)",
+          image: "static/images/groundnut.jpg"          },
+          "IN-HR": {
+            name: "Haryana",
+            crop: "Wheat",
+            description: "Haryana is a major contributor to India's food grain production, with wheat being its primary winter crop, extensively cultivated using modern irrigation.",
+            production: "Approx. 12 million tons annually",
+            area: "About 2.5 million hectares under cultivation",
+            season: "Rabi (Oct-Mar)",
+             image: "static/images/wheat.jpg"          },
+          "IN-HP": { // Corrected ID
+            name: "Himachal Pradesh",
+            crop: "Maize",
+            description: "Maize is a dominant crop in the hilly terrains of Himachal Pradesh, serving as a staple food and fodder for livestock.",
+            production: "Approx. 0.8 million tons annually",
+            area: "About 0.3 million hectares under cultivation",
+            season: "Kharif (April-Sep)",
+            image: "static/images/maize.jpg"    
+                   },
+          "IN-JH": {
+            name: "Jharkhand",
+            crop: "Rice",
+            description: "Rice is the most important crop in Jharkhand, cultivated during the monsoon season. Its production is crucial for the state's food security.",
+            production: "Approx. 5 million tons (paddy) annually",
+            area: "About 2 million hectares under cultivation",
+            season: "Kharif (June-Oct)",
+            image: "static/images/rice.jpg"         
+             },
+          "IN-KA": {
+            name: "Karnataka",
+            crop: "Maize",
+            description: "Karnataka is a leading producer of maize in India. The crop is widely grown across different agro-climatic zones, supporting poultry and animal feed industries.",
+            production: "Approx. 4.5 million tons annually",
+            area: "About 1.5 million hectares under cultivation",
+            season: "Kharif (May-Sep) & Rabi (Oct-Feb)",
+          image: "static/images/maize.jpg"        
+              },
+          "IN-KL": {
+            name: "Kerala",
+            crop: "Rubber",
+            description: "Kerala is the largest producer of natural rubber in India. The state's humid tropical climate and laterite soils are ideal for rubber plantations.",
+            production: "Approx. 0.5 million tons annually",
+            area: "About 0.6 million hectares under cultivation",
+            season: "Perennial (tapped throughout the year)",
+          image: "static/images/rubber.jpg"              
+        },
+          "IN-MP": {
+            name: "Madhya Pradesh",
+            crop: "Soybean",
+            description: "Madhya Pradesh is known as the 'Soybean State' of India, being the largest producer of this oilseed. It's a major source of protein and edible oil.",
+            production: "Approx. 6 million tons annually",
+            area: "About 5 million hectares under cultivation",
+            season: "Kharif (June-Oct)",
+            image: "static/images/soyabean.jpg"             
+           },
+          "IN-MH": {
+            name: "Maharashtra",
+            crop: "Sugarcane",
+            description: "Maharashtra is one of the top sugarcane-producing states in India, playing a crucial role in the country's sugar industry.",
+            production: "Approx. 100 million tons annually",
+            area: "About 1.2 million hectares under cultivation",
+            season: "Perennial (12-18 months cycle)",
+            image: "static/images/sugarcane.jpg"              
+          },
+          "IN-MN": {
+            name: "Manipur",
+            crop: "Rice",
+            description: "Rice is the principal food crop and main agricultural produce of Manipur, cultivated extensively in the valley regions.",
+            production: "Approx. 0.6 million tons (paddy) annually",
+            area: "About 0.15 million hectares under cultivation",
+            season: "Kharif (June-Oct)",
+            image: "static/images/rice.jpg"          
+              },
+          "IN-ML": {
+            name: "Meghalaya",
+            crop: "Rice",
+            description: "Rice is the primary agricultural crop in Meghalaya, vital for the food security of the local population.",
+            production: "Approx. 0.4 million tons (paddy) annually",
+            area: "About 0.1 million hectares under cultivation",
+            season: "Kharif (May-Sep)",
+            image: "static/images/rice.jpg"                  },
+          "IN-MZ": {
+            name: "Mizoram",
+            crop: "Rice",
+            description: "Rice is the staple food of Mizoram and the most important agricultural crop, primarily grown through shifting cultivation (jhum).",
+            production: "Approx. 0.2 million tons (paddy) annually",
+            area: "About 0.05 million hectares under cultivation",
+            season: "Kharif (May-Sep)",
+            image: "static/images/rice.jpg"                  },
+          "IN-NL": {
+            name: "Nagaland",
+            crop: "Rice",
+            description: "Rice is the predominant crop in Nagaland, with both terraced and jhum cultivation practices prevalent across the state.",
+            production: "Approx. 0.5 million tons (paddy) annually",
+            area: "About 0.18 million hectares under cultivation",
+            season: "Kharif (May-Sep)",
+            image: "static/images/rice.jpg"                  },
+          "IN-OR": {
+            name: "Odisha",
+            crop: "Rice",
+            description: "Odisha is a major rice-producing state, with rice being the staple food. The state's agricultural economy is heavily dependent on its rice output.",
+            production: "Approx. 9 million tons (paddy) annually",
+            area: "About 4.5 million hectares under cultivation",
+            season: "Kharif (June-Oct) & Rabi (Nov-Apr)",
+            image: "static/images/rice.jpg"                  },
+          "IN-PB": {
+            name: "Punjab",
+            crop: "Wheat",
+            description: "Punjab is known as the 'Granary of India' and is a top producer of wheat, contributing significantly to the national food basket due to advanced farming techniques and irrigation.",
+            production: "Approx. 18 million tons annually",
+            area: "About 3.5 million hectares under cultivation",
+            season: "Rabi (Oct-Mar)",
+          image: "static/images/wheat.jpg"           },
+          "IN-RJ": {
+            name: "Rajasthan",
+            crop: "Bajra (Pearl Millet)",
+            description: "Bajra is the most important cereal crop in Rajasthan, thriving in its arid and semi-arid conditions. It's a hardy crop crucial for food security in dry regions.",
+            production: "Approx. 4 million tons annually",
+            area: "About 4 million hectares under cultivation",
+            season: "Kharif (June-Oct)",
+            image: "static/images/wheat.jpg"             
+           },
+          "IN-SK": {
+            name: "Sikkim",
+            crop: "Cardamom",
+            description: "Sikkim is a leading producer of large cardamom, an important spice crop. Its organic farming practices also contribute to the unique quality of its produce.",
+            production: "Approx. 0.005 million tons annually",
+            area: "About 0.02 million hectares under cultivation",
+            season: "Perennial",
+          image: "static/images/cardamom.jpg"              },
+          "IN-TN": {
+            name: "Tamil Nadu",
+            crop: "Paddy (Rice)",
+            description: "Paddy is the staple food and major crop in Tamil Nadu, with cultivation concentrated in the fertile delta regions of rivers like Cauvery.",
+            production: "Approx. 7 million tons (paddy) annually",
+            area: "About 2.2 million hectares under cultivation",
+            season: "Kharif (June-Oct) & Rabi (Nov-Apr)",
+            image: "static/images/rice.jpg"              },
+          "IN-TG": {
+            name: "Telangana",
+            crop: "Paddy (Rice)",
+            description: "Rice is the predominant crop in Telangana, cultivated extensively due to favorable climatic conditions and irrigation facilities, especially from the Kaleshwaram project.",
+            production: "Approx. 12 million tons (paddy) annually",
+            area: "About 2.5 million hectares under cultivation",
+            season: "Kharif (June-Oct) & Rabi (Nov-Apr)",
+            image: "static/images/rice.jpg"              
+           },
+          "IN-TR": {
+            name: "Tripura",
+            crop: "Rice",
+            description: "Rice is the primary agricultural crop and staple food in Tripura, with both lowland and upland varieties cultivated.",
+            production: "Approx. 0.7 million tons (paddy) annually",
+            area: "About 0.2 million hectares under cultivation",
+            season: "Kharif (May-Sep)",
+            image: "static/images/rice.JPG"               },
+          "IN-UP": {
+            name: "Uttar Pradesh",
+            crop: "Wheat",
+            description: "Uttar Pradesh is the largest wheat-producing state in India, making a significant contribution to the national food grain reserve.",
+            production: "Approx. 30 million tons annually",
+            area: "About 9.5 million hectares under cultivation",
+            season: "Rabi (Oct-Mar)",
+            image: "static/images/wheat.jpg"              },
+          "IN-UT": {
+            name: "Uttarakhand",
+            crop: "Wheat",
+            description: "Wheat is a major Rabi crop in Uttarakhand, especially in the plains and lower hills. Organic farming of various crops is also promoted.",
+            production: "Approx. 1 million tons annually",
+            area: "About 0.4 million hectares under cultivation",
+            season: "Rabi (Oct-Mar)",
+            image: "static/images/wheat.jpg"              },
+          "IN-WB": {
+            name: "West Bengal",
+            crop: "Rice",
+            description: "West Bengal is the largest rice-producing state in India. Rice is the staple food and the agricultural backbone of the state.",
+            production: "Approx. 15 million tons (paddy) annually",
+            area: "About 5.5 million hectares under cultivation",
+            season: "Aman (Kharif), Aus (Summer), Boro (Winter)",
+            image: "static/images/rice.jpg"               },
+          // Add Union Territories and their data here if their paths exist in your SVG
+          "IN-DL": {
+            name: "Delhi",
+            crop: "Wheat (limited)",
+            description: "Agricultural land is very limited in Delhi. Wheat is grown in some peripheral areas, but the economy is primarily urban.",
+            production: "Minimal",
+            area: "Very limited",
+            season: "Rabi",
+            image: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Wheat_harvest_%2810%29.jpg/1280px-Wheat_harvest_%2810%29.jpg"
+          },
+          
+          // IMPORTANT: Add data for Daman & Diu (IN-DD), Dadra & Nagar Haveli (IN-DN), Andaman & Nicobar (IN-AN) if they exist in your SVG.
+        };
+
+        // Get all state paths within the SVG map
+        // Ensure each path has a unique 'id' like "IN-AP", "IN-TG", etc.
+        const statePaths = indiaMap.querySelectorAll('path'); // Selects all <path> elements
+
+        statePaths.forEach(statePath => {
+          statePath.addEventListener('mouseenter', () => {
+            const stateId = statePath.id; // Get the ID, e.g., 'IN-AP'
+            const stateInfo = stateCropData[stateId];
+
+            if (stateInfo) {
+              // Hide original content and show dynamic content with a fade effect
+              originalProjectInfo.style.opacity = '0';
+              setTimeout(() => {
+                originalProjectInfo.style.display = 'none';
+                dynamicCropInfo.style.display = 'block';
+                dynamicCropInfo.style.opacity = '0'; // Start invisible for fade-in
+                dynamicCropInfo.innerHTML = `
+                  <div class="crop-detail-card">
+                    <div class="crop-header">
+                        <div class="crop-title-section">
+                            <h3>${stateInfo.crop}</h3>
+                            <span class="crop-badge">Highest Growing Crop</span>
+                        </div>
+                    </div>
+                    <div class="crop-image">
+                        <img src="${stateInfo.image}" alt="${stateInfo.crop} in ${stateInfo.name}">
+                    </div>
+                    <div class="crop-details">
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <strong>State:</strong> ${stateInfo.name}
+                            </div>
+                            <div class="detail-item">
+                                <strong>Description:</strong> ${stateInfo.description}
+                            </div>
+                            <div class="detail-item">
+                                <strong>Typical Production:</strong> ${stateInfo.production}
+                            </div>
+                            <div class="detail-item">
+                                <strong>Area Cultivated:</strong> ${stateInfo.area}
+                            </div>
+                            <div class="detail-item">
+                                <strong>Growing Season:</strong> ${stateInfo.season}
+                            </div>
+                        </div>
+                    </div>
+                  </div>
+                `;
+                // Trigger fade-in for dynamic content
+                setTimeout(() => { dynamicCropInfo.style.opacity = '1'; }, 10); // Small delay to allow display change to register
+              }, 300); // Match this timeout to opacity transition duration
+            } else {
+              // If no data for the state, ensure original content is visible
+              originalProjectInfo.style.display = 'block';
+              originalProjectInfo.style.opacity = '1';
+              dynamicCropInfo.style.display = 'none';
+              dynamicCropInfo.innerHTML = '';
+            }
+          });
+
+          statePath.addEventListener('mouseleave', () => {
+            // Hide dynamic content and show original content with a fade effect
+            dynamicCropInfo.style.opacity = '0';
+            setTimeout(() => {
+              dynamicCropInfo.style.display = 'none';
+              dynamicCropInfo.innerHTML = ''; // Clear dynamic content
+              originalProjectInfo.style.display = 'block';
+              originalProjectInfo.style.opacity = '0'; // Start invisible for fade-in
+              setTimeout(() => { originalProjectInfo.style.opacity = '1'; }, 10);
+            }, 300); // Match this timeout to opacity transition duration
+
+            // Remove map dimming/hover effects
+            const mapSvg = document.getElementById("india-map");
+            if (mapSvg) {
+              mapSvg.classList.remove("dimmed");
+            }
+            statePath.classList.remove("hovered");
+            statePath.classList.remove("highlighted"); // In case it was highlighted by search
+          });
+        });
+      });
+    </script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const svg = document.getElementById("india-map");
+        if (!svg) {
+          console.error("SVG with id 'india-map' not found. State labels cannot be added.");
+          return;
+        }
+
+        // Mapping from SVG ID to display name (ensure these match your SVG IDs)
+        const stateDisplayNames = {
+          "IN-AP": "Andhra Pradesh",
+          "IN-AR": "Arunachal Pradesh",
+          "IN-AS": "Assam",
+          "IN-BR": "Bihar",
+          "IN-CT": "Chhattisgarh",
+          "IN-GA": "Goa",
+          "IN-GJ": "Gujarat",
+          "IN-HR": "Haryana",
+          "IN-HP": "HimachalPradesh", // Corrected ID
+          "IN-JH": "Jharkhand",
+          "IN-KA": "Karnataka",
+          "IN-KL": "Kerala",
+          "IN-MP": "Madhya Pradesh",
+          "IN-MH": "Maharashtra",
+          "IN-MN": "Manipur",
+          "IN-ML": "Meghalaya",
+          "IN-MZ": "Mizoram",
+          "IN-NL": "Nagaland",
+          "IN-OR": "Odisha",
+          "IN-PB": "Punjab",
+          "IN-RJ": "Rajasthan",
+          "IN-SK": "Sikkim",
+          "IN-TN": "Tamil Nadu",
+          "IN-TG": "Telangana",
+          "IN-TR": "Tripura",
+          "IN-UP": "Uttar Pradesh",
+          "IN-UT": "Uttarakhand",
+          "IN-WB": "West Bengal",
+          
+          "IN-JK": "J&K",
+          "IN-LA": "Ladakh",
+          
+      
+          // Add all your state IDs and their display names here
+        };
+
+        Object.keys(stateDisplayNames).forEach(stateId => {
+          const path = document.getElementById(stateId);
+          if (path) {
+            try {
+              const bbox = path.getBBox();
+              const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+              text.setAttribute("x", bbox.x + bbox.width / 2);
+              text.setAttribute("y", bbox.y + bbox.height / 2);
+              text.setAttribute("font-size", "9"); /* Adjust font size as needed */
+              text.setAttribute("text-anchor", "middle");
+              text.setAttribute("fill", "#333");
+              text.textContent = stateDisplayNames[stateId];
+              svg.appendChild(text);
+            } catch (e) {
+              console.warn(`Could not add text for state ${stateId}. Error: ${e.message}. This usually happens if the path is invisible or has no dimensions (e.g., d="" or d="M 0 0").`);
+            }
+          } else {
+            console.warn(`State path ${stateId} not found in SVG. Cannot add text label.`);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

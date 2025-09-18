@@ -1,0 +1,318 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-content">
+        <div class="breadcrumb">
+            <img src="{{ url_for('static', filename='images/States/uttarakhandmap.webp') }}" alt="Uttarakhand Map" class="breadcrumb">
+        </div>
+        <h1 class="state-title">
+            Agriculture in Uttarakhand
+        </h1>
+    </div>
+    <div class="hero-stats">
+        <div class="stat-card">
+            <h3>7.7</h3>
+            <p>Lakh Hectares Cultivated</p>
+        </div>
+        <div class="stat-card">
+            <h3>1550mm</h3>
+            <p>Annual Rainfall</p>
+        </div>
+        <div class="stat-card">
+            <h3>5</h3>
+            <p>Agro-Climatic Zones</p>
+        </div>
+    </div>
+</section>
+
+<!-- Main Content -->
+<main class="main-content">
+    <div class="container">
+        <!-- Production Trends -->
+        <section class="visualization-section">
+            <h2 class="section-title">
+                Production Trends (2010–2019)
+            </h2>
+            <div class="chart-container">
+                <img src="{{ url_for('state_chart', state_name='uttarakhand') }}" alt="Agricultural Production Chart for Uttarakhand" class="production-chart">
+            </div>
+        </section>
+
+        <!-- State Overview -->
+        <section class="state-overview">
+            <h2 class="section-title">
+                Agricultural Profile
+            </h2>
+            <div class="overview-grid">
+                <div class="overview-card">
+                    <h3>Climate</h3>
+                    <p>Subtropical in plains to alpine in high mountains. Diverse microclimates supporting varied crop cultivation across different altitudes.</p>
+                </div>
+                <div class="overview-card">
+                    <h3>Rainfall Pattern</h3>
+                    <p>Average annual precipitation of 1550mm, with monsoon contributing 80% during June-September period.</p>
+                </div>
+                <div class="overview-card">
+                    <h3>Soil Diversity</h3>
+                    <p>Hill soils, alluvial soils in valleys, forest soils, and glacial soils supporting diverse mountain agriculture.</p>
+                </div>
+                <div class="overview-card">
+                    <h3>Cropping Seasons</h3>
+                    <p>Kharif: June–October<br>Rabi: November–April<br>Zaid: April–June</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Agricultural Overview -->
+        <section class="crop-section">
+            <h2 class="section-title">
+                Agricultural Overview
+            </h2>
+            <div class="overview-content">
+                <p>Uttarakhand's agriculture is uniquely characterized by its mountain farming systems, ranging from subtropical valleys to alpine meadows. The state's agricultural landscape is dominated by terraced farming, organic practices, and traditional crop varieties adapted to hill conditions. With 86% of the population dependent on agriculture, the state focuses on sustainable mountain agriculture and high-value crops.</p>
+                <div class="agriculture-highlights">
+                    <div class="highlight-item">
+                        <h4>Mountain Agriculture</h4>
+                        <p>Terraced farming systems preventing soil erosion on steep slopes</p>
+                    </div>
+                    <div class="highlight-item">
+                        <h4>Organic Focus</h4>
+                        <p>Leading organic state with chemical-free farming practices</p>
+                    </div>
+                    <div class="highlight-item">
+                        <h4>High-Value Crops</h4>
+                        <p>Medicinal plants, spices, and premium quality grains</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Major Crops -->
+        <section class="major-crops">
+            <h2 class="section-title">
+                Major Crops of Uttarakhand
+            </h2>
+
+            <!-- Rice -->
+            <div class="crop-detail-card">
+                <div class="crop-header">
+                    <div class="crop-title-section">
+                        <h3>Rice</h3>
+                        <span class="crop-badge staple">Staple Crop</span>
+                    </div>
+                    <div class="crop-image">
+                        <img src="{{ url_for('static', filename='images/rice.JPG') }}" alt="Rice cultivation in Uttarakhand">
+                    </div>
+                </div>
+                <div class="crop-details">
+                    <div class="detail-grid">
+                        <div class="detail-item"><strong>Cultivation Areas:</strong> Tarai and Bhabar regions, terraced fields in hills</div>
+                        <div class="detail-item"><strong>Traditional Varieties:</strong> Basmati, Jhona, Lal Dhan, Kala Dhan</div>
+                        <div class="detail-item"><strong>Climate Requirements:</strong> Subtropical to temperate conditions with adequate moisture</div>
+                        <div class="detail-item"><strong>Irrigation Sources:</strong> Monsoon rains, springs, and traditional irrigation channels</div>
+                        <div class="detail-item"><strong>Cultivation Methods:</strong> Transplanting in plains, direct seeding in hills</div>
+                        <div class="detail-item"><strong>Special Features:</strong> Aromatic varieties with premium market value</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wheat -->
+            <div class="crop-detail-card">
+                <div class="crop-header">
+                    <div class="crop-title-section">
+                        <h3>Wheat</h3>
+                        <span class="crop-badge staple">Staple Crop</span>
+                    </div>
+                    <div class="crop-image">
+                        <img src="{{ url_for('static', filename='images/wheat.JPG') }}" alt="Wheat cultivation in Uttarakhand">
+                    </div>
+                </div>
+                <div class="crop-details">
+                    <div class="detail-grid">
+                        <div class="detail-item"><strong>Growing Regions:</strong> Plains of Haridwar, Udham Singh Nagar, and hill valleys</div>
+                        <div class="detail-item"><strong>Popular Varieties:</strong> UP-2338, HD-2967, PBW-343, local hill varieties</div>
+                        <div class="detail-item"><strong>Climate Adaptation:</strong> Cool winters essential for grain development</div>
+                        <div class="detail-item"><strong>Irrigation Systems:</strong> Canal irrigation in plains, rainfed in hills</div>
+                        <div class="detail-item"><strong>Cultivation Period:</strong> November sowing, April-May harvesting</div>
+                        <div class="detail-item"><strong>Quality Features:</strong> High protein content in hill-grown wheat</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Millets -->
+            <div class="crop-detail-card">
+                <div class="crop-header">
+                    <div class="crop-title-section">
+                        <h3>Millets</h3>
+                        <span class="crop-badge traditional">Traditional Crop</span>
+                    </div>
+                    <div class="crop-image">
+                        <img src="{{ url_for('static', filename='images/millets.JPG') }}" alt="Millet cultivation in Uttarakhand">
+                    </div>
+                </div>
+                <div class="crop-details">
+                    <div class="detail-grid">
+                        <div class="detail-item"><strong>Major Types:</strong> Finger millet (Mandua), Barnyard millet (Jhangora), Foxtail millet</div>
+                        <div class="detail-item"><strong>Hill Adaptation:</strong> Excellent drought tolerance and slope cultivation</div>
+                        <div class="detail-item"><strong>Nutritional Value:</strong> High protein, calcium, and iron content</div>
+                        <div class="detail-item"><strong>Traditional Importance:</strong> Staple food in hill regions for centuries</div>
+                        <div class="detail-item"><strong>Cultivation Practice:</strong> Rainfed cultivation on terraced fields</div>
+                        <div class="detail-item"><strong>Market Potential:</strong> Growing demand for health foods and organic products</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Medicinal Plants -->
+            <div class="crop-detail-card">
+                <div class="crop-header">
+                    <div class="crop-title-section">
+                        <h3>Medicinal Plants</h3>
+                        <span class="crop-badge high-value">High Value Crop</span>
+                    </div>
+                    <div class="crop-image">
+                        <img src="{{ url_for('static', filename='images/medicinal_plants_750x.webp') }}" alt="Medicinal plants in Uttarakhand">
+                    </div>
+                </div>
+                <div class="crop-details">
+                    <div class="detail-grid">
+                        <div class="detail-item"><strong>Major Species:</strong> Brahmi, Ashwagandha, Stevia, Tulsi, Aloe vera</div>
+                        <div class="detail-item"><strong>Wild Collection:</strong> Kutki, Jatamansi, Van Haldi, Atis</div>
+                        <div class="detail-item"><strong>Altitude Range:</strong> 500m to 4000m supporting diverse medicinal flora</div>
+                        <div class="detail-item"><strong>Processing Units:</strong> Extraction and value addition facilities</div>
+                        <div class="detail-item"><strong>Export Potential:</strong> International demand for Himalayan herbs</div>
+                        <div class="detail-item"><strong>Sustainable Harvesting:</strong> Conservation and cultivation programs</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fruits -->
+            <div class="crop-detail-card">
+                <div class="crop-header">
+                    <div class="crop-title-section">
+                        <h3>Fruits</h3>
+                        <span class="crop-badge horticultural">Horticultural Crop</span>
+                    </div>
+                    <div class="crop-image">
+                        <img src="{{ url_for('static', filename='images/fruits.JPG') }}" alt="Fruit cultivation in Uttarakhand">
+                    </div>
+                </div>
+                <div class="crop-details">
+                    <div class="detail-grid">
+                        <div class="detail-item"><strong>Temperate Fruits:</strong> Apple, pear, peach, plum, apricot in high hills</div>
+                        <div class="detail-item"><strong>Subtropical Fruits:</strong> Mango, litchi, guava in Tarai and Doon valley</div>
+                        <div class="detail-item"><strong>Citrus Fruits:</strong> Orange, lemon, malta in mid-hills</div>
+                        <div class="detail-item"><strong>Quality Features:</strong> Superior taste and aroma due to hill climate</div>
+                        <div class="detail-item"><strong>Processing Industry:</strong> Juice, jam, and preserve manufacturing</div>
+                        <div class="detail-item"><strong>Export Markets:</strong> Premium fruits for national and international markets</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Government Initiatives -->
+        <section class="crop-section">
+            <h2 class="section-title">
+                Government Support & Initiatives
+            </h2>
+            <div class="support-grid">
+                <div class="support-card">
+                    <h3>Organic Mission</h3>
+                    <p>State-wide organic farming promotion with certification support and premium market access for chemical-free products.</p>
+                </div>
+                <div class="support-card">
+                    <h3>Hill Agriculture</h3>
+                    <p>Specialized support for mountain farming including terracing, soil conservation, and high-value crop promotion.</p>
+                </div>
+                <div class="support-card">
+                    <h3>Medicinal Plant Board</h3>
+                    <p>Dedicated support for medicinal plant cultivation, processing, and marketing with research backing.</p>
+                </div>
+                <div class="support-card">
+                    <h3>Horticulture Development</h3>
+                    <p>Comprehensive fruit cultivation support including nursery development, plantation subsidies, and post-harvest infrastructure.</p>
+                </div>
+                <div class="support-card">
+                    <h3>Water Conservation</h3>
+                    <p>Traditional water harvesting revival, micro-irrigation promotion, and spring rejuvenation programs.</p>
+                </div>
+                <div class="support-card">
+                    <h3>Market Linkages</h3>
+                    <p>Direct farmer-consumer connections, organic certification support, and value chain development initiatives.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Challenges and Solutions -->
+        <section class="crop-section">
+            <h2 class="section-title">
+                Challenges & Innovative Solutions
+            </h2>
+            <div class="challenges-grid">
+                <div class="challenge-card">
+                    <h3>Terrain Challenges</h3>
+                    <div class="challenge-content">
+                        <p><strong>Challenge:</strong> Steep slopes, soil erosion, limited mechanization</p>
+                        <p><strong>Solution:</strong> Terraced farming, contour cultivation, appropriate technology development</p>
+                    </div>
+                </div>
+                <div class="challenge-card">
+                    <h3>Market Access</h3>
+                    <div class="challenge-content">
+                        <p><strong>Challenge:</strong> Remote locations, transportation costs, price fluctuations</p>
+                        <p><strong>Solution:</strong> Cooperative marketing, value addition, direct market linkages</p>
+                    </div>
+                </div>
+                <div class="challenge-card">
+                    <h3>Climate Change</h3>
+                    <div class="challenge-content">
+                        <p><strong>Challenge:</strong> Erratic rainfall, temperature variations, pest outbreaks</p>
+                        <p><strong>Solution:</strong> Climate-resilient varieties, weather-based advisories, integrated pest management</p>
+                    </div>
+                </div>
+                <div class="challenge-card">
+                    <h3>Youth Migration</h3>
+                    <div class="challenge-content">
+                        <p><strong>Challenge:</strong> Rural-urban migration, labor shortage, aging farmers</p>
+                        <p><strong>Solution:</strong> Agri-entrepreneurship, skill development, technology adoption</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<script>
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Animate elements on scroll
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animate');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.overview-card, .crop-detail-card, .support-card, .challenge-card').forEach(el => {
+        observer.observe(el);
+    });
+</script>
+{% endblock %}

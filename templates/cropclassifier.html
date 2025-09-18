@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Crop Classifier</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        .container { max-width: 600px; margin: auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px; }
+        input[type="file"] { margin-bottom: 10px; }
+        button { padding: 10px 15px; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+        .flash-messages { margin-bottom: 15px; color: green; font-weight: bold; }
+        .error-message { color: red; }
+        .prediction-result { margin-top: 20px; padding: 15px; border: 1px solid #eee; border-radius: 5px; background-color: #f9f9f9; }
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            display: none; /* Hidden by default */
+            margin-top: 10px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .image-preview {
+            max-width: 100%;
+            height: auto;
+            margin-top: 10px;
+            border: 1px solid #ddd;
+            display: none; /* Hidden by default */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Auto Image-Based Crop Classification</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <p class="{{ category }}">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <form id="uploadForm" enctype="multipart/form-data">
+            <label for="fileInput">Upload Crop Image:</label><br>
+            <input type="file" id="fileInput" name="file" accept=".jpg, .jpeg, .png"><br>
+            <button type="submit">Classify Image</button>
+        </form>
+
+        <div class="loading-spinner" id="loadingSpinner"></div>
+
+        <img id="imagePreview" class="image-preview" src="" alt="Uploaded Image Preview">
+
+        <div id="predictionOutput" class="prediction-result" style="display: none;">
+            <h2>Prediction Result:</h2>
+            <p><strong>Status:</strong> <span id="statusText"></span></p>
+            <p><strong>Predicted Crop:</strong> <span id="predictedCropText"></span></p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('uploadForm').addEventListener('submit', async function(event) {
+            event.preventDefault(); // Prevent default form submission
+
+            const fileInput = document.getElementById('fileInput');
+            const file = fileInput.files[0];
+
+            if (!file) {
+                alert('Please select an image file.');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            // Show loading spinner and hide previous results
+            document.getElementById('loadingSpinner').style.display = 'block';
+            document.getElementById('predictionOutput').style.display = 'none';
+            document.getElementById('imagePreview').style.display = 'none';
+            document.getElementById('predictedCropText').textContent = '';
+            document.getElementById('statusText').textContent = '';
+
+
+            try {
+                const uploadResponse = await fetch('/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const uploadData = await uploadResponse.json();
+
+                if (uploadData.success) {
+                    // Show uploaded image preview
+                    if (uploadData.image_url) {
+                        document.getElementById('imagePreview').src = uploadData.image_url;
+                        document.getElementById('imagePreview').style.display = 'block';
+                    }
+
+                    // Poll for prediction status
+                    const filename = uploadData.filename;
+                    let predictionStatus = null;
+                    let intervalId = setInterval(async () => {
+                        const statusResponse = await fetch(`/get_prediction_status/${filename}`);
+                        predictionStatus = await statusResponse.json();
+
+                        document.getElementById('statusText').textContent = predictionStatus.status.charAt(0).toUpperCase() + predictionStatus.status.slice(1);
+
+                        if (predictionStatus.status === 'completed') {
+                            clearInterval(intervalId); // Stop polling
+                            document.getElementById('loadingSpinner').style.display = 'none';
+                            document.getElementById('predictedCropText').textContent = predictionStatus.prediction;
+                            document.getElementById('predictionOutput').style.display = 'block';
+                        } else if (predictionStatus.status === 'error' || predictionStatus.status === 'not_found') {
+                            clearInterval(intervalId);
+                            document.getElementById('loadingSpinner').style.display = 'none';
+                            document.getElementById('predictedCropText').textContent = 'Error during prediction.';
+                            document.getElementById('predictionOutput').style.display = 'block';
+                        }
+                    }, 2000); // Poll every 2 seconds
+                } else {
+                    document.getElementById('loadingSpinner').style.display = 'none';
+                    alert('Error: ' + uploadData.message);
+                }
+
+            } catch (error) {
+                console.error('Error during upload or prediction:', error);
+                document.getElementById('loadingSpinner').style.display = 'none';
+                alert('An unexpected error occurred. Please try again.');
+            }
+        });
+
+        // Optional: Client-side preview of selected image before upload
+        document.getElementById('fileInput').addEventListener('change', function() {
+            const [file] = this.files
+            if (file) {
+                document.getElementById('imagePreview').src = URL.createObjectURL(file);
+                document.getElementById('imagePreview').style.display = 'block';
+            } else {
+                document.getElementById('imagePreview').style.display = 'none';
+            }
+        });
+
+    </script>
+</body>
+</html>

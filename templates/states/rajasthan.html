@@ -1,0 +1,353 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='state_info.css') }}">
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-content">
+        <div class="breadcrumb">
+            <img src="{{ url_for('static', filename='images/States/rajamap.png') }}" alt="Rajasthan Map" class="breadcrumb">
+        </div>
+        <h1 class="state-title">Agriculture in Rajasthan</h1>
+    </div>
+    <div class="hero-stats">
+        <div class="stat-card">
+            <h3>34.2</h3>
+            <p>Million Hectares Total Area</p>
+        </div>
+        <div class="stat-card">
+            <h3>314mm</h3>
+            <p>Average Annual Rainfall</p>
+        </div>
+        <div class="stat-card">
+            <h3>60%</h3>
+            <p>Desert Coverage</p>
+        </div>
+    </div>
+</section>
+
+<!-- Main Content -->
+<main class="main-content">
+    <div class="container">
+        <!-- Production Trends -->
+        <section class="visualization-section">
+            <h2 class="section-title">Production Trends (2010–2019)</h2>
+            <div class="chart-container">
+                <img src="{{ url_for('state_chart', state_name='rajasthan') }}" alt="Agricultural Production Chart for Rajasthan" class="production-chart">
+            </div>
+        </section>
+
+        <!-- State Overview -->
+        <section class="state-overview">
+            <h2 class="section-title">Agricultural Profile</h2>
+            <div class="overview-grid">
+                <div class="overview-card">
+                    <h3>Climate</h3>
+                    <p>Arid to semi-arid desert climate with extreme temperatures. Hot summers (up to 50°C) and mild winters with minimal rainfall.</p>
+                </div>
+                <div class="overview-card">
+                    <h3>Rainfall Pattern</h3>
+                    <p>Average annual rainfall of 314mm, highly variable across regions. Western districts receive less than 150mm annually.</p>
+                </div>
+                <div class="overview-card">
+                    <h3>Soil Diversity</h3>
+                    <p>Desert soils, alluvial soils, red and yellow soils, black soils, and saline soils adapted to arid conditions.</p>
+                </div>
+                <div class="overview-card">
+                    <h3>Cropping Seasons</h3>
+                    <p>Kharif: July–October<br>Rabi: November–April<br>Zaid: April–June</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Agricultural Overview -->
+        <section class="crop-section">
+            <h2 class="section-title">Agricultural Overview</h2>
+            <div class="overview-content">
+                <p>Rajasthan's agriculture is a testament to human resilience and adaptation in one of India's most challenging environments. Despite being India's largest state by area, with 60% desert coverage, Rajasthan has developed innovative farming techniques that maximize water efficiency and crop productivity in arid conditions.</p>
+                <div class="agriculture-highlights">
+                    <div class="highlight-item">
+                        <h4>Water Conservation</h4>
+                        <p>Advanced drip irrigation, sprinkler systems, and traditional water harvesting methods</p>
+                    </div>
+                    <div class="highlight-item">
+                        <h4>Drought Resilience</h4>
+                        <p>Cultivation of drought-tolerant crops and climate-adaptive farming practices</p>
+                    </div>
+                    <div class="highlight-item">
+                        <h4>Desert Agriculture</h4>
+                        <p>Innovative techniques for cultivation in sandy soils and extreme temperatures</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Major Crops -->
+        <section class="major-crops">
+            <h2 class="section-title">Major Crops of Rajasthan</h2>
+
+            <!-- Bajra -->
+            <div class="crop-detail-card">
+                <div class="crop-header">
+                    <div class="crop-title-section">
+                        <h3>Bajra (Pearl Millet)</h3>
+                        <span class="crop-badge drought-resistant">Drought Resistant</span>
+                    </div>
+                    <div class="crop-image">
+                        <img src="{{ url_for('static', filename='images/bajra.avif') }}" alt="Bajra cultivation in Rajasthan">
+                    </div>
+                </div>
+                <div class="crop-details">
+                    <div class="detail-grid">
+                        <div class="detail-item"><strong>National Leadership:</strong> Rajasthan produces 40% of India's bajra</div>
+                        <div class="detail-item"><strong>Varieties:</strong> RHB-121, RHB-173, Raj-171, HHB-67</div>
+                        <div class="detail-item"><strong>Climate Adaptation:</strong> Thrives in hot, dry conditions with minimal water</div>
+                        <div class="detail-item"><strong>Cultivation Areas:</strong> Jodhpur, Barmer, Jaisalmer, Bikaner districts</div>
+                        <div class="detail-item"><strong>Nutritional Value:</strong> High protein, iron, and calcium content</div>
+                        <div class="detail-item"><strong>Water Efficiency:</strong> Requires only 250-300mm rainfall</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wheat -->
+            <div class="crop-detail-card">
+                <div class="crop-header">
+                    <div class="crop-title-section">
+                        <h3>Wheat</h3>
+                        <span class="crop-badge staple">Staple Crop</span>
+                    </div>
+                    <div class="crop-image">
+                        <img src="{{ url_for('static', filename='images/wheat.JPG') }}" alt="Wheat cultivation in Rajasthan">
+                    </div>
+                </div>
+                <div class="crop-details">
+                    <div class="detail-grid">
+                        <div class="detail-item"><strong>Production Areas:</strong> Ganganagar, Hanumangarh, Alwar, Bharatpur</div>
+                        <div class="detail-item"><strong>Varieties:</strong> Raj-3765, Raj-4037, HD-2967, PBW-343</div>
+                        <div class="detail-item"><strong>Irrigation Dependent:</strong> Primarily grown in canal-irrigated areas</div>
+                        <div class="detail-item"><strong>Season:</strong> Rabi crop sown in November-December</div>
+                        <div class="detail-item"><strong>Productivity:</strong> 3,000-4,000 kg per hectare in irrigated areas</div>
+                        <div class="detail-item"><strong>Quality:</strong> High protein content suitable for bread making</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mustard -->
+            <div class="crop-detail-card">
+                <div class="crop-header">
+                    <div class="crop-title-section">
+                        <h3>Mustard</h3>
+                        <span class="crop-badge oilseed">Oilseed Crop</span>
+                    </div>
+                    <div class="crop-image">
+                        <img src="{{ url_for('static', filename='images/mustard.webp') }}" alt="Mustard cultivation in Rajasthan">
+                    </div>
+                </div>
+                <div class="crop-details">
+                    <div class="detail-grid">
+                        <div class="detail-item"><strong>National Contribution:</strong> 45% of India's mustard production</div>
+                        <div class="detail-item"><strong>Varieties:</strong> Varuna, Kranti, Maya, Rohini</div>
+                        <div class="detail-item"><strong>Growing Regions:</strong> Bharatpur, Alwar, Sikar, Churu districts</div>
+                        <div class="detail-item"><strong>Climate Suitability:</strong> Cool, dry weather during flowering</div>
+                        <div class="detail-item"><strong>Oil Content:</strong> 38-42% oil content in seeds</div>
+                        <div class="detail-item"><strong>Economic Value:</strong> Major source of edible oil and oilcake</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barley -->
+            <div class="crop-detail-card">
+                <div class="crop-header">
+                    <div class="crop-title-section">
+                        <h3>Barley</h3>
+                        <span class="crop-badge cereal">Cereal Crop</span>
+                    </div>
+                    <div class="crop-image">
+                        <img src="{{ url_for('static', filename='images/barely.JPG') }}" alt="Barley cultivation in Rajasthan">
+                    </div>
+                </div>
+                <div class="crop-details">
+                    <div class="detail-grid">
+                        <div class="detail-item"><strong>Production Leadership:</strong> Largest barley producing state in India</div>
+                        <div class="detail-item"><strong>Varieties:</strong> RD-2035, RD-2552, RD-2715, Jyoti</div>
+                        <div class="detail-item"><strong>Drought Tolerance:</strong> Excellent adaptation to water-scarce conditions</div>
+                        <div class="detail-item"><strong>Growing Areas:</strong> Jaipur, Sikar, Jhunjhunu, Churu districts</div>
+                        <div class="detail-item"><strong>Multiple Uses:</strong> Food grain, animal feed, malting industry</div>
+                        <div class="detail-item"><strong>Salt Tolerance:</strong> Can grow in saline and alkaline soils</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gram -->
+            <div class="crop-detail-card">
+                <div class="crop-header">
+                    <div class="crop-title-section">
+                        <h3>Gram (Chickpea)</h3>
+                        <span class="crop-badge pulse">Pulse Crop</span>
+                    </div>
+                    <div class="crop-image">
+                        <img src="{{ url_for('static', filename='images/gram.JPG') }}" alt="Gram cultivation in Rajasthan">
+                    </div>
+                </div>
+                <div class="crop-details">
+                    <div class="detail-grid">
+                        <div class="detail-item"><strong>Production Status:</strong> Second largest gram producing state</div>
+                        <div class="detail-item"><strong>Varieties:</strong> RSG-888, RSG-963, GNG-1581, Dahod Yellow</div>
+                        <div class="detail-item"><strong>Climate Requirements:</strong> Cool, dry weather with moderate rainfall</div>
+                        <div class="detail-item"><strong>Cultivation Areas:</strong> Jhalawar, Kota, Baran, Chittorgarh</div>
+                        <div class="detail-item"><strong>Protein Content:</strong> 18-22% protein, essential for nutrition</div>
+                        <div class="detail-item"><strong>Soil Improvement:</strong> Nitrogen fixation improves soil fertility</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cotton -->
+            <div class="crop-detail-card">
+                <div class="crop-header">
+                    <div class="crop-title-section">
+                        <h3>Cotton</h3>
+                        <span class="crop-badge cash">Cash Crop</span>
+                    </div>
+                    <div class="crop-image">
+                        <img src="{{ url_for('static', filename='images/cotton.JPG') }}" alt="Cotton cultivation in Rajasthan">
+                    </div>
+                </div>
+                <div class="crop-details">
+                    <div class="detail-grid">
+                        <div class="detail-item"><strong>Growing Regions:</strong> Ganganagar, Hanumangarh, Kota, Bundi</div>
+                        <div class="detail-item"><strong>Varieties:</strong> Bt cotton hybrids, RCH-2, RCH-134</div>
+                        <div class="detail-item"><strong>Irrigation Needs:</strong> Requires assured irrigation facilities</div>
+                        <div class="detail-item"><strong>Quality:</strong> Medium to long staple cotton</div>
+                        <div class="detail-item"><strong>Processing:</strong> Supports textile industry in the state</div>
+                        <div class="detail-item"><strong>Export Potential:</strong> Quality cotton for domestic and export markets</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Water Management -->
+        <section class="crop-section">
+            <h2 class="section-title">Water Management & Conservation</h2>
+            <div class="water-management-grid">
+                <div class="water-card">
+                    <h3>Drip Irrigation</h3>
+                    <p>Micro-irrigation systems covering over 1.5 million hectares, achieving 40-60% water savings with increased crop yields.</p>
+                </div>
+                <div class="water-card">
+                    <h3>Traditional Systems</h3>
+                    <p>Khadins, bawaris, and johads - ancient water harvesting structures revived for groundwater recharge.</p>
+                </div>
+                <div class="water-card">
+                    <h3>Canal Networks</h3>
+                    <p>Indira Gandhi Canal system irrigating 1.9 million hectares in western Rajasthan's desert districts.</p>
+                </div>
+                <div class="water-card">
+                    <h3>Sprinkler Systems</h3>
+                    <p>Pressurized irrigation covering 0.8 million hectares, particularly effective for wheat and mustard cultivation.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Government Initiatives -->
+        <section class="crop-section">
+            <h2 class="section-title">Government Support & Initiatives</h2>
+            <div class="support-grid">
+                <div class="support-card">
+                    <h3>Mukhyamantri Jal Swavlamban Abhiyan</h3>
+                    <p>Comprehensive water conservation program focusing on watershed development and groundwater recharge.</p>
+                </div>
+                <div class="support-card">
+                    <h3>Rajasthan Agricultural Competitiveness Project</h3>
+                    <p>World Bank supported project for agricultural productivity enhancement and market linkages.</p>
+                </div>
+                <div class="support-card">
+                    <h3>Kisan Credit Card</h3>
+                    <p>Easy credit access for 25 lakh farmers with simplified procedures and competitive interest rates.</p>
+                </div>
+                <div class="support-card">
+                    <h3>Crop Insurance</h3>
+                    <p>Comprehensive coverage under Pradhan Mantri Fasal Bima Yojana protecting against weather risks.</p>
+                </div>
+                <div class="support-card">
+                    <h3>Solar Pump Scheme</h3>
+                    <p>Subsidized solar-powered irrigation pumps reducing electricity dependence and operational costs.</p>
+                </div>
+                <div class="support-card">
+                    <h3>Organic Farming Promotion</h3>
+                    <p>Support for organic certification, bio-fertilizers, and premium market access for organic produce.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Challenges and Solutions -->
+        <section class="crop-section">
+            <h2 class="section-title">Agricultural Challenges & Innovations</h2>
+            <div class="challenges-grid">
+                <div class="challenge-card">
+                    <h3>Water Scarcity</h3>
+                    <div class="challenge-content">
+                        <p><strong>Challenge:</strong> Limited rainfall and declining groundwater levels</p>
+                        <p><strong>Solution:</strong> Micro-irrigation expansion, rainwater harvesting, and drought-resistant varieties</p>
+                    </div>
+                </div>
+                <div class="challenge-card">
+                    <h3>Soil Degradation</h3>
+                    <div class="challenge-content">
+                        <p><strong>Challenge:</strong> Wind erosion and soil salinity in desert areas</p>
+                        <p><strong>Solution:</strong> Shelter belts, organic matter addition, and soil conservation practices</p>
+                    </div>
+                </div>
+                <div class="challenge-card">
+                    <h3>Climate Variability</h3>
+                    <div class="challenge-content">
+                        <p><strong>Challenge:</strong> Extreme temperatures and erratic rainfall patterns</p>
+                        <p><strong>Solution:</strong> Climate-resilient varieties and weather-based crop advisories</p>
+                    </div>
+                </div>
+                <div class="challenge-card">
+                    <h3>Market Access</h3>
+                    <div class="challenge-content">
+                        <p><strong>Challenge:</strong> Remote locations and limited market infrastructure</p>
+                        <p><strong>Solution:</strong> e-NAM platform, rural roads, and farmer producer organizations</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<script>
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Animate elements on scroll
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animate');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.overview-card, .crop-detail-card, .support-card, .water-card, .challenge-card').forEach(el => {
+        observer.observe(el);
+    });
+</script>
+
+{% endblock %}
